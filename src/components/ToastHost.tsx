@@ -9,7 +9,7 @@ interface ToastHostProps {
 export function ToastHost({ toasts, onDismiss }: ToastHostProps) {
   return (
     <div
-      className="pointer-events-none fixed right-4 bottom-20 left-4 z-50 flex flex-col items-center gap-2 md:right-auto md:bottom-6 md:left-6 md:items-start"
+      className="pointer-events-none fixed right-4 bottom-24 left-4 z-50 flex flex-col items-center gap-2 md:top-5 md:right-auto md:bottom-auto md:left-1/2 md:-translate-x-1/2"
       role="status"
       aria-live="polite"
       aria-atomic="false"

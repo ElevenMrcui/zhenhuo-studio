@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, MapPin, Plus, Store, Tag, Trash2, X } from 'lucide-react';
+import { Check, ChevronDown, MapPin, Plus, Store, Tag, Trash2, X } from 'lucide-react';
 import { INDUSTRIES } from '../data/templates';
 import type { IndustryKey, StoreProfile } from '../types';
 
@@ -326,23 +326,30 @@ export function StoreModal({
               >
                 所属行业
               </label>
-              <select
-                id="store-industry-select"
-                value={industry}
-                onChange={(e) => setIndustry(e.target.value as IndustryKey)}
-                className="h-11 w-full rounded-[10px] border px-3.5 text-sm leading-normal"
-                style={{
-                  backgroundColor: 'var(--surface-subtle)',
-                  borderColor: 'var(--border)',
-                  color: 'var(--fg)',
-                }}
-              >
-                {INDUSTRIES.map((ind) => (
-                  <option key={ind} value={ind}>
-                    {ind}
-                  </option>
-                ))}
-              </select>
+              <div className="relative">
+                <select
+                  id="store-industry-select"
+                  value={industry}
+                  onChange={(e) => setIndustry(e.target.value as IndustryKey)}
+                  className="h-11 w-full appearance-none rounded-[10px] border pr-10 pl-3.5 text-sm leading-normal"
+                  style={{
+                    backgroundColor: 'var(--surface-subtle)',
+                    borderColor: 'var(--border)',
+                    color: 'var(--fg)',
+                  }}
+                >
+                  {INDUSTRIES.map((ind) => (
+                    <option key={ind} value={ind}>
+                      {ind}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown
+                  className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2"
+                  style={{ color: 'var(--fg-muted)' }}
+                  aria-hidden="true"
+                />
+              </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

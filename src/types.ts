@@ -1,6 +1,4 @@
-export type WorkspaceMode = 'discover' | 'studio' | 'hub';
-
-export type HubSection = 'assets' | 'works' | 'tools';
+export type WorkspaceMode = 'trending' | 'studio' | 'tools' | 'assets' | 'mine';
 
 export type IndustryKey =
   | '全部行业'
@@ -8,7 +6,8 @@ export type IndustryKey =
   | '丽人美业'
   | '同城探店'
   | '零售百货'
-  | '生活服务';
+  | '生活服务'
+  | '企业工厂';
 
 export type CaptionStyleKey = 'viral' | 'editorial' | 'promo';
 
@@ -31,15 +30,16 @@ export interface TemplateScene {
   accentColor: string;
   shotLabel: string;
   shotGuide: string;
-  motif: 'flame' | 'grill' | 'sparkle' | 'coffee' | 'ribbon' | 'care';
 }
 
 export interface VideoTemplate {
   id: string;
   category: string;
+  styleGroup: string;
   industry: Exclude<IndustryKey, '全部行业'>;
   title: string;
   description: string;
+  coverImage: string;
   durationSec: number;
   aspectRatio: '9:16';
   scenarioTag: string;
